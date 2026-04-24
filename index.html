@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simba Supermarket 2.0</title>
+    <meta
+      name="description"
+      content="Modern responsive Simba Supermarket storefront built from the provided product dataset."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Simba Supermarket home">
+          <img class="brand-logo" src="./simbalogo.png" alt="Simba Supermarket logo" />
+          <span class="brand-text">
+            <strong>Simba</strong>
+            <small data-i18n="brandEdition">Supermarket 2.0</small>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav">
+          <a href="#categories" data-i18n="navCategories">Categories</a>
+          <a href="#products" data-i18n="navProducts">Products</a>
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="language-switcher" aria-label="Language switcher">
+            <button class="language-button active" type="button" data-language="en" aria-label="Switch to English">
+              <span class="flag">🇬🇧</span>
+              <span>EN</span>
+            </button>
+            <button class="language-button" type="button" data-language="fr" aria-label="Passer en francais">
+              <span class="flag">🇫🇷</span>
+              <span>FR</span>
+            </button>
+            <button class="language-button" type="button" data-language="rw" aria-label="Hindura mu Kinyarwanda">
+              <span class="flag">🇷🇼</span>
+              <span>RW</span>
+            </button>
+          </div>
+          <button class="icon-button" id="favoritesButton" type="button" aria-label="View favorites">
+            <span data-i18n="favorites">Favorites</span>
+            <span class="count-badge" id="favoritesCount">0</span>
+          </button>
+          <button class="icon-button accent" id="cartButton" type="button" aria-label="View cart">
+            <span data-i18n="cart">Cart</span>
+            <span class="count-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">Rwanda's online supermarket, redesigned</p>
+            <h1 data-i18n="heroTitle">Fast daily shopping with a cleaner, smarter Simba experience.</h1>
+            <p class="hero-text" data-i18n="heroText">
+              Explore the Simba catalog with modern search, category discovery, featured collections, and a responsive
+              shopping flow built from the provided live-site reference and product dataset.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#products" data-i18n="shopProducts">Shop products</a>
+              <a class="button secondary" href="#categories" data-i18n="browseCategories">Browse categories</a>
+            </div>
+            <div class="hero-pills">
+              <span data-i18n="heroPill1">11 branches</span>
+              <span data-i18n="heroPill2">789 products loaded</span>
+              <span data-i18n="heroPill3">Local favorites + cart</span>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-card">
+              <p data-i18n="todayAtSimba">Today at Simba</p>
+              <h2 data-i18n="heroPanelTitle">Fresh picks, pantry staples, home essentials.</h2>
+              <ul class="metric-list">
+                <li>
+                  <strong id="heroCategoryCount">10</strong>
+                  <span data-i18n="mainCategories">main categories</span>
+                </li>
+                <li>
+                  <strong id="heroAveragePrice">RWF 0</strong>
+                  <span data-i18n="averageItemPrice">average item price</span>
+                </li>
+                <li>
+                  <strong data-i18n="responsive">Responsive</strong>
+                  <span data-i18n="mobileFirst">mobile-first storefront</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-strip" aria-label="Store highlights">
+          <article>
+            <strong id="productsStat">0</strong>
+            <span data-i18n="productsInCatalog">products in catalog</span>
+          </article>
+          <article>
+            <strong id="categoryStat">0</strong>
+            <span data-i18n="shoppingCategories">shopping categories</span>
+          </article>
+          <article>
+            <strong id="affordableStat">0</strong>
+            <span data-i18n="itemsBelow">items below RWF 5,000</span>
+          </article>
+          <article>
+            <strong data-i18n="kigali">Kigali</strong>
+            <span data-i18n="deliveryReady">delivery-ready experience</span>
+          </article>
+        </section>
+
+        <section class="section" id="categories">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="categoryEyebrow">Category-led browsing</p>
+              <h2 data-i18n="categoryTitle">Shop the way Simba customers already think.</h2>
+            </div>
+            <p data-i18n="categoryText">
+              The original site is heavily category-driven. This redesign keeps that structure, but presents it with
+              clearer cards, quick counts, and a direct jump into filtered products.
+            </p>
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </section>
+
+        <section class="section feature-band">
+          <div class="feature-copy">
+            <p class="eyebrow" data-i18n="whyEyebrow">Why this redesign works</p>
+            <h2 data-i18n="whyTitle">It keeps Simba familiar while removing the clutter.</h2>
+            <p data-i18n="whyText">
+              The experience is streamlined around product discovery, clear pricing, quick add-to-cart actions, and
+              service trust signals pulled from the existing brand story.
+            </p>
+          </div>
+          <div class="feature-panels">
+            <article>
+              <strong data-i18n="fasterDiscovery">Faster discovery</strong>
+              <p data-i18n="fasterDiscoveryText">Search, sort, and filter products instantly without leaving the page.</p>
+            </article>
+            <article>
+              <strong data-i18n="betterMobile">Better mobile behavior</strong>
+              <p data-i18n="betterMobileText">Cards, controls, and navigation collapse cleanly for smaller screens.</p>
+            </article>
+            <article>
+              <strong data-i18n="strongerMerch">Stronger merchandising</strong>
+              <p data-i18n="strongerMerchText">Trending, budget-friendly, and premium product groups help users decide faster.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="products">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="catalogEyebrow">Live product catalog</p>
+              <h2 data-i18n="catalogTitle">Find products across the Simba dataset.</h2>
+            </div>
+            <p id="resultsSummary">Loading products...</p>
+          </div>
+
+          <div class="controls-card">
+            <label class="search-field">
+              <span data-i18n="searchProducts">Search products</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Milk, bread, shampoo, kettle..."
+                data-i18n-placeholder="searchPlaceholder"
+              />
+            </label>
+
+            <label>
+              <span data-i18n="category">Category</span>
+              <select id="categorySelect">
+                <option value="all">All categories</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="availability">Availability</span>
+              <select id="stockSelect">
+                <option value="all" data-i18n="allItems">All items</option>
+                <option value="in" data-i18n="inStock">In stock</option>
+                <option value="out" data-i18n="outOfStock">Out of stock</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="sortBy">Sort by</span>
+              <select id="sortSelect">
+                <option value="featured" data-i18n="featured">Featured</option>
+                <option value="price-asc" data-i18n="priceAsc">Price: Low to high</option>
+                <option value="price-desc" data-i18n="priceDesc">Price: High to low</option>
+                <option value="name-asc" data-i18n="nameAsc">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="collection-grid">
+            <article class="collection-card">
+              <div class="collection-head">
+                <h3 data-i18n="budgetBasket">Budget Basket</h3>
+                <button type="button" class="ghost-button" data-preset="budget" data-i18n="viewAll">View all</button>
+              </div>
+              <p data-i18n="budgetText">Reliable essentials under RWF 5,000 for quick household restocking.</p>
+              <div class="mini-products" id="budgetProducts"></div>
+            </article>
+
+            <article class="collection-card">
+              <div class="collection-head">
+                <h3 data-i18n="premiumPicks">Premium Picks</h3>
+                <button type="button" class="ghost-button" data-preset="premium" data-i18n="viewAll">View all</button>
+              </div>
+              <p data-i18n="premiumText">Higher-ticket products for electronics, specialty items, and premium beverages.</p>
+              <div class="mini-products" id="premiumProducts"></div>
+            </article>
+
+            <article class="collection-card">
+              <div class="collection-head">
+                <h3 data-i18n="popularInSimba">Popular in Simba</h3>
+                <button type="button" class="ghost-button" data-preset="popular" data-i18n="viewAll">View all</button>
+              </div>
+              <p data-i18n="popularText">Representative picks from the most stocked categories in the provided dataset.</p>
+              <div class="mini-products" id="popularProducts"></div>
+            </article>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+          <div class="load-more-wrap">
+            <button class="button secondary" id="loadMoreButton" type="button" data-i18n="loadMore">Load more</button>
+          </div>
+        </section>
+
+        <section class="section services-grid" id="services">
+          <article class="service-card service-card-wide">
+            <p class="eyebrow" data-i18n="servicesEyebrow">Supermarket services</p>
+            <h2 data-i18n="servicesTitle">More than shelves and checkout.</h2>
+            <p data-i18n="servicesText">
+              Simba's live site highlights supermarket branches, coffee shops, bakery operations, and online sales.
+              This redesign turns those strengths into clearer service cards.
+            </p>
+          </article>
+          <article class="service-card">
+            <h3 data-i18n="branches">Branches</h3>
+            <p data-i18n="branchesText">
+              Centenary, Gishushu, Kimironko, Kicukiro, Kigali Heights, UTC, Gacuriro, Gikondo, Sonatube, Kisimenti,
+              Rebero.
+            </p>
+          </article>
+          <article class="service-card">
+            <h3 data-i18n="bakeryFresh">Bakery & Fresh</h3>
+            <p data-i18n="bakeryFreshText">Dedicated bakery support and fresh daily categories surfaced directly in the shopping flow.</p>
+          </article>
+          <article class="service-card">
+            <h3 data-i18n="coffeeShops">Coffee Shops</h3>
+            <p data-i18n="coffeeShopsText">Physical locations and cafe services become trust markers that make online ordering feel more local.</p>
+          </article>
+          <article class="service-card">
+            <h3 data-i18n="deliveryUx">Delivery-ready UX</h3>
+            <p data-i18n="deliveryUxText">A cleaner catalog, favorites, and cart state create a stronger base for a future checkout system.</p>
+          </article>
+        </section>
+
+        <section class="section about-grid" id="about">
+          <div>
+            <p class="eyebrow" data-i18n="aboutEyebrow">About Simba</p>
+            <h2 data-i18n="aboutTitle">Built around the same Simba identity, but easier to use.</h2>
+            <p data-i18n="aboutText">
+              Simba Supermarket serves customers in Kigali with a broad catalog spanning food, baby products, cleaning
+              items, home goods, cosmetics, electronics, and more. This concept keeps that range visible while
+              updating the storefront to feel current and easier to shop.
+            </p>
+          </div>
+          <div class="about-card">
+            <h3 data-i18n="designApproach">Design approach</h3>
+            <ul>
+              <li data-i18n="designPoint1">Category-first structure inspired by the current live site.</li>
+              <li data-i18n="designPoint2">Modern visual hierarchy and stronger responsive behavior.</li>
+              <li data-i18n="designPoint3">Direct use of the provided Simba product dataset.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <div>
+          <h3>Simba Supermarket</h3>
+          <p data-i18n="footerAddress">KN 34 Street, Kiyovu, Kigali, Nyarugenge District, U.T.C Building 5th Floor.</p>
+        </div>
+        <div>
+          <h3 data-i18n="contact">Contact</h3>
+          <p>+250 788 307 200</p>
+          <p>info@Simbasupermarket.rw</p>
+        </div>
+        <div>
+          <h3 data-i18n="builtWith">Built with</h3>
+          <p data-i18n="builtWithText">Provided PDF brief, live-site reference, and the supplied Simba product JSON.</p>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="drawer" id="drawer">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">Saved items</h2>
+        <button class="icon-button" id="closeDrawer" type="button" data-i18n="close">Close</button>
+      </div>
+      <div id="drawerContent" class="drawer-content"></div>
+    </dialog>
+
+    <template id="productCardTemplate">
+      <article class="product-card">
+        <button class="favorite-toggle" type="button" aria-label="Toggle favorite"></button>
+        <div class="product-image-wrap">
+          <img class="product-image" alt="" loading="lazy" />
+        </div>
+        <div class="product-copy">
+          <p class="product-category"></p>
+          <h3 class="product-name"></h3>
+          <div class="product-meta">
+            <span class="product-price"></span>
+            <span class="product-unit"></span>
+          </div>
+          <div class="product-footer">
+            <span class="stock-pill"></span>
+            <button class="button tiny add-to-cart" type="button"></button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
